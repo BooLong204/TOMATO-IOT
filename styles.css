@@ -1,0 +1,446 @@
+/* ==== GRID 2 CỘT ==== */
+.dashboard {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+.column {
+  flex: 1;
+  background: #fff;
+  border: 3px solid #4CAF50;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* ==== HEADER ==== */
+.topbar {
+  background: #4CAF50;
+  color: #fff;
+  text-align: center;
+  padding: 15px 10px;
+  border-radius: 0;
+}
+.topbar .brand h1 {
+  margin: 0;
+  font-size: 1.6em;
+  font-weight: bold;
+}
+.topbar .subtitle {
+  margin: 4px 0 0 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* ==== CARD ==== */
+.card {
+  background: #fdfdfd;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+.card-title {
+  margin: 0 0 15px 0;
+  color: #2e7d32;
+  font-size: 1.3em;
+  border-bottom: 2px solid #4CAF50;
+  padding-bottom: 5px;
+}
+
+/* ==== MODE ==== */
+.control-mode {
+  margin-bottom: 15px;
+  padding: 10px;
+  border: 2px dashed #4CAF50;
+  border-radius: 8px;
+  background: #f9fff9;
+  text-align: center;
+}
+.mode-buttons { margin-top: 8px; }
+.mode-btn {
+  padding: 8px 16px;
+  margin: 0 6px;
+  border: none;
+  border-radius: 6px;
+  background: #ddd;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.mode-btn.active {
+  background: #4CAF50;
+  color: #fff;
+  box-shadow: 0 0 6px #4CAF50;
+}
+.mode-btn:hover { opacity: 0.9; }
+
+/* ==== CONTROL ITEMS ==== */
+.control-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.control-item {
+  padding: 12px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fafafa;
+}
+.control-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.device-icon {
+  font-size: 26px;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+.device-icon.off { color: #aaa; }
+.device-icon.on {
+  color: #4CAF50;
+  text-shadow: 0 0 8px rgba(76, 175, 80, 0.7);
+}
+.control-actions button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 25px;
+  border: none;
+  margin: 0 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+/* Mặc định */
+.control-actions button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  margin: 0 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  background: #ccc;
+  color: #333;
+}
+
+/* Khi bật */
+.control-actions button.active.on {
+  background: #4CAF50;
+  color: #fff;
+  box-shadow: 0 0 6px #4CAF50;
+}
+
+/* Khi tắt */
+.control-actions button.active.off {
+  background: #726d6d;
+  color: #fff;
+  box-shadow: none;
+}
+
+.control-actions button:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+/* Khi bật */
+.control-actions button.active.on {
+  background: #4CAF50;   /* xanh lá */
+  color: #fff;
+  box-shadow: 0 0 6px #4CAF50;
+}
+
+/* Khi tắt */
+.control-actions button.active.off {
+  background: #4b4747;   /* xám */
+  color: #fff;
+  box-shadow: none;
+}
+
+/* ==== FILTER CONTROLS ==== */
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #f9fff9;
+  border: 2px dashed #4CAF50;
+  border-radius: 8px;
+}
+
+.filter-controls label {
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+.filter-controls input[type="date"] {
+  padding: 6px 10px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.filter-controls input[type="date"]:focus {
+  border-color: #4CAF50;
+  box-shadow: 0 0 5px rgba(76,175,80,0.4);
+  outline: none;
+}
+
+.filter-controls button {
+  padding: 8px 16px;
+  background: #4CAF50;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.filter-controls button:hover {
+  background: #388e3c;
+  transform: scale(1.05);
+}
+
+.filter-controls #autoUpdate {
+  font-weight: bold;
+  color: #2e7d32;
+  margin-left: 10px;
+}
+
+/* ==== AI ==== */
+.ai-counts {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.ai-tile {
+  flex: 1;
+  text-align: center;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #fff;
+}
+.ai-good { background: #2e7d32; }
+.ai-bad { background: #c62828; }
+.ai-unripe { background: #f9a825; color: #333; }
+.ai-tile .fa-solid { font-size: 22px; margin-bottom: 6px; }
+/* ==== AI SETTINGS ==== */
+.ai-settings {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fdfdfd;
+}
+
+/* Hàng cài đặt chu kỳ */
+.cycle-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* có thể đổi thành center nếu muốn giữa */
+  gap: 10px;
+  margin-bottom: 16px; /* tạo khoảng cách rõ với phần dưới */
+}
+
+/* Nút Good/Bad/Unripe */
+.alert-controls {
+  display: flex;
+  justify-content: center;   /* căn giữa cụm nút */
+  gap: 20px;                 /* khoảng cách giữa các nút */
+  margin: 20px 0;            /* cách trên dưới rõ ràng */
+}
+
+.alert-controls button {
+  padding: 14px 28px;        /* to hơn */
+  font-size: 16px;           /* chữ lớn hơn */
+  border: none;
+  border-radius: 25px;
+  background: #eee;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.alert-controls button.good.active { background: #2e7d32; color: #fff; }
+.alert-controls button.bad.active { background: #c62828; color: #fff; }
+.alert-controls button.unripe.active { background: #f9a825; color: #fff; }
+
+.alert-controls button:hover {
+  transform: scale(1.08);
+}
+
+
+#alertThreshold {
+  padding: 6px;
+  border-radius: 6px;
+  border: 2px solid #ccc;
+  width: 80px;
+}
+#alertThreshold:focus { border-color: #4CAF50; outline: none; }
+#alertStatus { margin-top: 8px; font-weight: bold; font-size: 1.1em; }
+#alertStatus.warning { color: #c62828; }
+#alertStatus.normal { color: #2e7d32; }
+
+/* ==== SENSOR ==== */
+.sensor-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.sensor-item {
+  background: #fafafa;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-left: 5px solid #4CAF50;
+}
+/* Video Card */
+.video-card {
+  text-align: center;
+}
+
+.video-container {
+  margin-top: 10px;
+}
+
+.video-container img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  border: 2px solid #ccc;
+}
+/* ==== FILTER CONTROLS ==== */
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #f9fff9;
+  border: 2px dashed #4CAF50;
+  border-radius: 8px;
+}
+
+.filter-controls label {
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+.filter-controls input[type="date"] {
+  padding: 6px 10px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.filter-controls input[type="date"]:focus {
+  border-color: #4CAF50;
+  box-shadow: 0 0 5px rgba(76,175,80,0.4);
+  outline: none;
+}
+
+.filter-controls button {
+  padding: 8px 16px;
+  background: #4CAF50;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.filter-controls button:hover {
+  background: #388e3c;
+  transform: scale(1.05);
+}
+
+.filter-controls #autoUpdate {
+  font-weight: bold;
+  color: #2e7d32;
+  margin-left: 10px;
+}
+/* Cảm biến để dọc */
+.sensor-list.vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Biểu đồ full width dưới 2 cột */
+.full-width {
+  grid-column: 1 / -1;  /* chiếm toàn bộ 2 cột trong grid */
+}
+/* Cảm biến dạng dọc, căn giữa */
+.sensor-list.vertical .sensor-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #f5f5f5;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.sensor-list.vertical .sensor-item .icon {
+  font-size: 40px;
+  color: #4CAF50;
+  margin-bottom: 10px;
+}
+
+.sensor-list.vertical .sensor-item .label {
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.sensor-list.vertical .sensor-item .value {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+}
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.chart-box {
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.chart-box h3 {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #2e7d32;
+}
+/* Giảm kích thước chart */
+.chart-box canvas {
+  max-height: 180px;   /* thu nhỏ chiều cao */
+}
+
+/* Đảm bảo biểu đồ không bị dính với video */
+.charts-card.full-width {
+  margin-top: 25px;   /* tạo khoảng cách rõ ràng */
+}
+
+
+.sensor-item .icon { font-size: 24px; color: #4CAF50; }
+.sensor-item .label { font-weight: bold; color: #333; }
+.sensor-item .value { font-size: 1.2em; color: #555; }

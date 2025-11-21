@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard AIoT - Giám sát Cà Chua</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="styles.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>HỆ THỐNG GIÁM SÁT & CHĂM SÓC CÀ CHUA</h1>
+        <p class="subtitle">AIoT Tomato — Giám sát, phân loại và cảnh báo</p>
+      </div>
+      <div class="top-actions">
+        <div id="timeBadge" class="time-badge">
+          <i class="fa-regular fa-clock"></i>
+          <span id="lastUpdated">Đang tải...</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <div class="column">
+        <div class="card sensors-card">
+          <h2 class="card-title">THÔNG SỐ MÔI TRƯỜNG</h2>
+          <div class="sensor-list vertical">
+            <div class="sensor-item">
+              <div class="icon"><i class="fa-solid fa-temperature-three-quarters"></i></div>
+              <div><div class="label">NHIỆT ĐỘ</div><div id="temperature" class="value">-- °C</div></div>
+            </div>
+            <div class="sensor-item">
+              <div class="icon"><i class="fa-solid fa-sun"></i></div>
+              <div><div class="label">ÁNH SÁNG</div><div id="light" class="value">-- LUX</div></div>
+            </div>
+            <div class="sensor-item">
+              <div class="icon"><i class="fa-solid fa-seedling"></i></div>
+              <div><div class="label">ĐỘ ẨM ĐẤT</div><div id="soilHumidity" class="value">-- %</div></div>
+            </div>
+            <div class="sensor-item">
+              <div class="icon"><i class="fa-solid fa-droplet"></i></div>
+              <div><div class="label">ĐỘ ẨM KHÔNG KHÍ</div><div id="airHumidity" class="value">-- %</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="card controls-card">
+          <h2 class="card-title">ĐIỀU KHIỂN THIẾT BỊ</h2>
+          <div class="control-mode">
+            <strong>CHỌN CHẾ ĐỘ:</strong>
+            <div class="mode-buttons">
+              <button id="btnAuto" class="mode-btn active" onclick="setMode('AUTO')">TỰ ĐỘNG</button>
+              <button id="btnManual" class="mode-btn" onclick="setMode('MANUAL')">THỦ CÔNG</button>
+            </div>
+            <div class="mode-status">Chế độ hiện tại: <span id="modeStatus">TỰ ĐỘNG</span></div>
+          </div>
+
+          <div class="control-list">
+            <div class="control-item">
+              <div class="control-head"><i id="iconLed" class="fa-solid fa-lightbulb device-icon off"></i><strong>ĐÈN</strong></div>
+              <div class="control-actions">
+                <button onclick="toggleDevice('LED1','ON','iconLed')">ON</button>
+                <button onclick="toggleDevice('LED1','OFF','iconLed')">OFF</button>
+              </div>
+            </div>
+            <div class="control-item">
+              <div class="control-head"><i id="iconPump" class="fa-solid fa-water device-icon off"></i><strong>BƠM</strong></div>
+              <div class="control-actions">
+                <button onclick="toggleDevice('PUMP','ON','iconPump')">ON</button>
+                <button onclick="toggleDevice('PUMP','OFF','iconPump')">OFF</button>
+              </div>
+            </div>
+            <div class="control-item">
+              <div class="control-head"><i id="iconFan" class="fa-solid fa-fan device-icon off"></i><strong>QUẠT</strong></div>
+              <div class="control-actions">
+                <button onclick="toggleDevice('FAN','ON','iconFan')">ON</button>
+                <button onclick="toggleDevice('FAN','OFF','iconFan')">OFF</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card ai-card">
+          <h2 class="card-title">AI — Phân loại quả </h2>
+          <div class="ai-counts">
+            <div class="ai-tile ai-good"><div>Quả chín</div><div id="goodCount" class="ai-value">0</div></div>
+            <div class="ai-tile ai-bad"><div>Quả hư</div><div id="badCount" class="ai-value">0</div></div>
+            <div class="ai-tile ai-unripe"><div>Chưa chín</div><div id="unripeCount" class="ai-value">0</div></div>
+          </div>
+          <div class="ai-settings">
+            <h3>Cài đặt cảnh báo với AI</h3>
+            <div class="ai-settings">
+              <label for="intervalInput">Thời gian(giây):</label>
+              <input type="number" id="intervalInput" value="86400" min="1">
+              <button onclick="setIntervalConfig()">Cập nhật</button>
+            </div>
+            <div class="alert-controls">
+              <button class="alert-toggle good" id="alertGood">Good</button>
+              <button class="alert-toggle bad" id="alertBad">Bad</button>
+              <button class="alert-toggle unripe" id="alertUnripe">Unripe</button>
+            </div>
+            <div class="alert-settings">
+              <label for="alertThreshold">Ngưỡng cảnh báo:</label>
+              <input id="alertThreshold" type="number" min="1" value="3" />
+              <div id="alertStatus" class="alert-normal">Trạng thái: Bình thường</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card video-card">
+          <h2 class="card-title">Video trực tiếp từ AI</h2>
+          <div class="video-container" style="position: relative;">
+            <canvas id="videoCanvas" style="width: 100%; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);"></canvas>
+            <div id="streamStatus" style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px;">Đang kết nối...</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="card charts-card full-width">
+      <h2 class="card-title">BIỂU ĐỒ LỊCH SỬ</h2>
+      <div class="filter-controls">
+        <label for="startDate">Từ ngày:</label>
+        <input type="date" id="startDate">
+        <label for="endDate">Đến ngày:</label>
+        <input type="date" id="endDate">
+        <button onclick="filterData()">Lọc</button>
+        <span id="autoUpdate">Tự động cập nhật: BẬT</span>
+        <button onclick="toggleAutoUpdate()">Tắt/Bật</button>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-box"><h3>Nhiệt độ</h3><canvas id="chartTemp"></canvas></div>
+        <div class="chart-box"><h3>Độ ẩm không khí</h3><canvas id="chartHum"></canvas></div>
+        <div class="chart-box"><h3>Ánh sáng</h3><canvas id="chartLight"></canvas></div>
+        <div class="chart-box"><h3>Độ ẩm đất</h3><canvas id="chartSoil"></canvas></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div>NHÓM 4</div>
+      <div>Thành viên: <strong>Phan Sỹ Đức</strong></div>
+      <div><strong>Lê Xuân Vũ</strong></div>
+      <div><strong>Đồng Xuân Bảo Long</strong></div>
+      <div><strong>Trần Đình Vĩnh Khang</strong></div>
+    </footer>
+  </div>
+
+  <script>
+    function updateTimeQuick(){
+      const now = new Date();
+      document.getElementById('lastUpdated').textContent = now.toLocaleString();
+    }
+    setInterval(updateTimeQuick,1000);
+    updateTimeQuick();
+  </script>
+</body>
+</html>
